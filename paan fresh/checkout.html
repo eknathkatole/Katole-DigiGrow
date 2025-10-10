@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout - PaanFresh</title>
+  <meta name="description" content="Complete your paan order. Secure checkout with multiple payment options. Fresh paans delivered to your doorstep.">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-gray-50">
+
+  <!-- Enhanced Navbar -->
+  <nav class="navbar-enhanced sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+      <div class="text-white font-bold text-2xl logo-container">PaanFresh</div>
+      <ul class="hidden md:flex space-x-6 text-white font-semibold items-center">
+        <li><a href="index.html#home" class="hover:underline">Home</a></li>
+        <li><a href="index.html#products" class="hover:underline">Products</a></li>
+        <li><a href="index.html#about" class="hover:underline">About</a></li>
+        <li><a href="index.html#contact" class="hover:underline">Contact</a></li>
+        <li>
+          <a href="cart.html" class="relative flex items-center hover:underline">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 18c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2zm10 0c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2zM7.16 16l.84-2h7.99l.84 2H7.16zM6 6h15l-1.5 6H7.5L6 6zm0-2a1 1 0 0 0-1 1v1h2l3.6 7.59-1.35 2.44A1.992 1.992 0 0 0 7 17h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12L8.1 13h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H6z"/></svg>
+            <span id="nav-cart-count" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs px-1 rounded-full">0</span>
+          </a>
+        </li>
+      </ul>
+      <button id="menu-btn" class="md:hidden text-white focus:outline-none relative w-8 h-8">
+        <span class="block absolute left-0 top-2 w-8 h-1 bg-white rounded-full" id="bar1"></span>
+        <span class="block absolute left-0 top-4 w-8 h-1 bg-white rounded-full" id="bar2"></span>
+        <span class="block absolute left-0 top-6 w-8 h-1 bg-white rounded-full" id="bar3"></span>
+      </button>
+    </div>
+    <ul id="mobile-menu" class="md:hidden px-4 pb-4 space-y-2 text-white font-semibold hidden absolute left-0 top-16 w-full bg-gradient-to-r from-green-600 to-yellow-400 z-50 shadow-lg rounded-b-lg">
+      <li><a href="index.html#home" class="block hover:underline">Home</a></li>
+      <li><a href="index.html#products" class="block hover:underline">Products</a></li>
+      <li><a href="index.html#about" class="block hover:underline">About</a></li>
+      <li><a href="index.html#contact" class="block hover:underline">Contact</a></li>
+      <li><a href="cart.html" class="block hover:underline"><svg class="inline w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M7 18c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2zm10 0c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2zM7.16 16l.84-2h7.99l.84 2H7.16zM6 6h15l-1.5 6H7.5L6 6zm0-2a1 1 0 0 0-1 1v1h2l3.6 7.59-1.35 2.44A1.992 1.992 0 0 0 7 17h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12L8.1 13h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H6z"/></svg> Cart</a></li>
+    </ul>
+  </nav>
+
+  <!-- Enhanced Checkout Section -->
+  <section class="section-enhanced py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="section-title text-4xl md:text-5xl font-bold mb-16 text-center">✅ Secure Checkout</h1>
+      <form id="checkout-form" class="contact-card space-y-8">
+      <!-- Customer Info -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-gray-700 font-semibold mb-3">👤 Full Name</label>
+          <input type="text" id="name" required class="form-input w-full" placeholder="Enter your full name">
+        </div>
+        <div>
+          <label class="block text-gray-700 font-semibold mb-3">📱 Phone Number (WhatsApp)</label>
+          <input type="tel" id="phone" required class="form-input w-full" placeholder="9322606058">
+        </div>
+      </div>
+      <div>
+        <label class="block text-gray-700 font-semibold mb-3">📍 Delivery Address</label>
+        <textarea id="address" required class="form-input w-full" rows="3" placeholder="Enter your complete delivery address"></textarea>
+      </div>
+      <!-- Order Summary -->
+      <div class="bg-gray-50 rounded-xl p-6">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">📝 Your Order Summary</h2>
+        <div id="checkout-items" class="space-y-3 mb-4"></div>
+        <div class="border-t pt-4">
+          <div class="flex justify-between items-center text-xl font-bold text-gray-800">
+            <span>Total Amount:</span>
+            <span class="text-green-600">₹<span id="checkout-total">0</span></span>
+          </div>
+          <p class="text-sm text-gray-600 mt-2">
+            <i class="fas fa-truck text-green-600"></i> Free delivery in Jalgaon
+          </p>
+        </div>
+      </div>
+      
+      <!-- Payment Method -->
+      <div>
+        <label class="block text-gray-700 font-semibold mb-3">💳 Payment Method</label>
+        <select id="payment" class="form-input w-full" required>
+          <option value="" disabled selected>Choose your payment method</option>
+          <option value="UPI">📱 UPI Payment</option>
+          <option value="Card">💳 Credit/Debit Card</option>
+          <option value="COD">💵 Cash on Delivery</option>
+        </select>
+        <div id="payment-details" class="space-y-4 mt-6"></div>
+      </div>
+      
+      <button type="submit" class="btn-primary w-full text-xl py-4">
+        <i class="fas fa-lock mr-2"></i>✅ Secure Checkout & Place Order
+      </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Enhanced Footer -->
+  <footer class="footer-enhanced text-white py-12 px-4 mt-20 relative">
+    <div class="max-w-6xl mx-auto text-center relative z-10">
+      <div class="mb-6">
+        <h3 class="text-2xl font-bold mb-2">PaanFresh</h3>
+        <p class="text-lg opacity-90">Premium Handcrafted Paans in Jalgaon</p>
+      </div>
+      <div class="border-t border-white/20 pt-6">
+        <p class="text-sm opacity-75">© 2025 PaanFresh. All rights reserved. | Made with ❤️ for paan lovers</p>
+      </div>
+    </div>
+  </footer>
+  <script src="checkout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          mobileMenu.classList.toggle('hidden');
+        });
+        // Optional: Hide menu when clicking outside
+        document.addEventListener('click', function(e) {
+          if (!mobileMenu.classList.contains('hidden') && !menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+            mobileMenu.classList.add('hidden');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

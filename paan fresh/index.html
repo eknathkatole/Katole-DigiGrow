@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaanFresh - Premium Handcrafted Paans</title>
+  <meta name="description" content="Premium handcrafted paans in Jalgaon. Fresh, hygienic, and full of flavors. Order online for home delivery.">
+  <!-- Tailwind CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-gray-50">
+
+<!-- Add to Cart Popup (below navbar, overlays all content) -->
+<div id="cart-popup" class="fixed left-1/2 top-16 transform -translate-x-1/2 z-[9999] bg-gradient-to-r from-white to-yellow-400 text-gray-900 px-6 py-3 rounded-lg shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-500 font-bold text-lg" style="min-width:220px;">
+  <svg id="cart-popup-icon" class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+  </svg>
+  <span id="cart-popup-text">Added to cart!</span>
+</div>
+
+  <!-- Enhanced Navbar -->
+  <nav class="navbar-enhanced sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+      <div class="flex items-center logo-container">
+        <!-- Enhanced Logo -->
+        <span class="mr-3">
+          <svg class="w-16 h-16 rounded-full bg-gradient-to-br from-green-600 to-yellow-400 border-4 border-white shadow-lg" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="28" fill="url(#grad)" />
+            <defs>
+              <radialGradient id="grad" cx="0.5" cy="0.5" r="0.5" fx="0.5" fy="0.5">
+                <stop offset="0%" stop-color="#fffacd"/>
+                <stop offset="100%" stop-color="#2d5016"/>
+              </radialGradient>
+            </defs>
+            <path d="M32 18 C38 24, 44 32, 32 46 C20 32, 26 24, 32 18 Z" fill="#4a7c59" stroke="#2d5016" stroke-width="2"/>
+            <circle cx="44" cy="20" r="2" fill="#ffd700">
+              <animate attributeName="r" values="2;4;2" dur="1.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="24" cy="14" r="1.2" fill="#ffd700">
+              <animate attributeName="r" values="1.2;2.5;1.2" dur="1.5s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+        </span>
+        <span class="text-white font-bold text-3xl tracking-wide drop-shadow-lg font-serif">PaanFresh</span>
+      </div>
+
+      <!-- Enhanced Desktop Menu -->
+      <ul id="desktop-menu" class="hidden md:flex space-x-2 text-white font-semibold items-center">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#products" class="nav-link">Products</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li>
+          <a href="cart.html" class="nav-link relative flex items-center">
+            <i class="fas fa-shopping-cart text-lg"></i>
+            <span id="nav-cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full min-w-[20px] text-center">0</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden text-white focus:outline-none relative w-8 h-8">
+        <span class="block absolute left-0 top-2 w-8 h-1 bg-white rounded-full" id="bar1"></span>
+        <span class="block absolute left-0 top-4 w-8 h-1 bg-white rounded-full" id="bar2"></span>
+        <span class="block absolute left-0 top-6 w-8 h-1 bg-white rounded-full" id="bar3"></span>
+      </button>
+    </div>
+
+    <!-- Enhanced Mobile Menu -->
+    <ul id="mobile-menu" class="md:hidden px-4 pb-4 space-y-3 text-white font-semibold hidden bg-gradient-to-b from-transparent to-black/20 rounded-b-lg">
+      <li><a href="#home" class="block py-2 px-4 rounded-lg hover:bg-white/10 transition-all">🏠 Home</a></li>
+      <li><a href="#products" class="block py-2 px-4 rounded-lg hover:bg-white/10 transition-all">🥬 Products</a></li>
+      <li><a href="#about" class="block py-2 px-4 rounded-lg hover:bg-white/10 transition-all">ℹ️ About</a></li>
+      <li><a href="#contact" class="block py-2 px-4 rounded-lg hover:bg-white/10 transition-all">📞 Contact</a></li>
+      <li><a href="cart.html" class="block py-2 px-4 rounded-lg hover:bg-white/10 transition-all"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+    </ul>
+  </nav>
+
+  <!-- Enhanced Hero Section -->
+  <section id="home" class="hero-section section-enhanced py-20 px-6 text-center">
+    <div class="max-w-4xl mx-auto hero-content">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight text-green-700">
+        “A bite of tradition, wrapped in freshness.”
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-700 leading-relaxed mb-8 fade-in">
+        At <span class="font-bold text-green-800">PaanFresh</span>, we bring you premium handcrafted paans — hygienic, fresh, and full of flavors. 
+      </p>
+      <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl fade-in" style="animation-delay: 0.3s">
+        <p class="text-lg text-gray-600 leading-relaxed">
+          🌿 Did you know that the paan leaf is considered an Ayurvedic plant? For centuries, it has been valued in Ayurveda for its medicinal properties and wellness benefits. By choosing PaanFresh, you are not only indulging in a delicious treat but also embracing a natural, holistic approach to well-being.
+        </p>
+        <div class="mt-6">
+          <a href="#products" class="btn-primary inline-block mr-4">Explore Products</a>
+          <a href="#contact" class="btn-secondary inline-block">Order Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enhanced Products Section -->
+  <section id="products" class="section-enhanced py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="section-title text-4xl md:text-5xl font-bold mb-16">🥬 Explore Our Signature Paans</h2>
+
+      <!-- Enhanced Product Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="product-grid">
+        <!-- Chocolate Crunchy Paan -->
+        <div class="product-card p-6 text-center fade-in">
+          <div class="product-image flex justify-center items-center w-full aspect-square mb-4 overflow-hidden">
+            <img src="images\chocolate crunchy paan.png" alt="Chocolate Crunchy Paan" class="rounded-xl w-full h-full object-cover object-center" loading="lazy">
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">🍫 Chocolate Crunchy Paan</h3>
+          <p class="text-sm text-gray-600 mb-4">Crispy and chocolaty with a classic paan core.</p>
+          <p class="product-price text-2xl font-bold mb-4">₹50</p>
+          <div class="space-y-2">
+            <button class="buy-now btn-primary w-full" data-name="Chocolate Crunchy Paan" data-price="50">🛍️ Buy Now</button>
+            <button class="add-to-cart btn-secondary w-full" data-name="Chocolate Crunchy Paan" data-price="50">➕ Add to Cart</button>
+          </div>
+        </div>
+        <!-- Black Forest Paan -->
+        <div class="product-card p-6 text-center fade-in">
+          <div class="product-image flex justify-center items-center w-full aspect-square mb-4 overflow-hidden">
+            <img src="images\black forest paan.png" alt="Black Forest Paan" class="rounded-xl w-full h-full object-cover object-center" loading="lazy">
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">🍒 Black Forest Paan</h3>
+          <p class="text-sm text-gray-600 mb-4">Cherry, chocolate, and paan leaf – cake-inspired flavor!</p>
+          <p class="product-price text-2xl font-bold mb-4">₹60</p>
+          <div class="space-y-2">
+            <button class="buy-now btn-primary w-full" data-name="Black Forest Paan" data-price="60">🛍️ Buy Now</button>
+            <button class="add-to-cart btn-secondary w-full" data-name="Black Forest Paan" data-price="60">➕ Add to Cart</button>
+          </div>
+        </div>
+        <!-- Choco Walnut Paan -->
+        <div class="product-card p-6 text-center fade-in">
+          <div class="product-image flex justify-center items-center w-full aspect-square mb-4 overflow-hidden">
+            <img src="images\chocowalnutpaan.png" alt="Choco Walnut Paan" class="rounded-xl w-full h-full object-cover object-center" loading="lazy">
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">🌰 Choco Walnut Paan</h3>
+          <p class="text-sm text-gray-600 mb-4">Dark chocolate and crunchy walnut with paan leaf.</p>
+          <p class="product-price text-2xl font-bold mb-4">₹55</p>
+          <div class="space-y-2">
+            <button class="buy-now btn-primary w-full" data-name="Choco Walnut Paan" data-price="55">🛍️ Buy Now</button>
+            <button class="add-to-cart btn-secondary w-full" data-name="Choco Walnut Paan" data-price="55">➕ Add to Cart</button>
+          </div>
+        </div>
+        <!-- Paan Masala -->
+        <div class="product-card p-6 text-center fade-in">
+          <div class="product-image flex justify-center items-center w-full aspect-square mb-4 overflow-hidden">
+            <img src="images\paanmasala.png" alt="Paan Masala" class="rounded-xl w-full h-full object-cover object-center" loading="lazy">
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">🌶️ Paan Masala</h3>
+          <p class="text-sm text-gray-600 mb-4">Traditional mix of supari, gulkand & aromatic spices.</p>
+          <p class="product-price text-2xl font-bold mb-4">₹40</p>
+          <div class="space-y-2">
+            <button class="buy-now btn-primary w-full" data-name="Paan Masala" data-price="40">🛍️ Buy Now</button>
+            <button class="add-to-cart btn-secondary w-full" data-name="Paan Masala" data-price="40">➕ Add to Cart</button>
+          </div>
+        </div>
+        <!-- Minty Delight Paan -->
+        <div class="product-card p-6 text-center fade-in">
+          <div class="product-image flex justify-center items-center w-full aspect-square mb-4 overflow-hidden">
+            <img src="images/ChatGPT Image Sep 6, 2025, 06_30_31 PM.png" alt="Minty Delight Paan" class="rounded-xl w-full h-full object-cover object-center" loading="lazy">
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">🍃 Minty Delight Paan</h3>
+          <p class="text-sm text-gray-600 mb-4">Refreshing mint with a sweet paan twist.</p>
+          <p class="product-price text-2xl font-bold mb-4">₹45</p>
+          <div class="space-y-2">
+            <button class="buy-now btn-primary w-full" data-name="Minty Delight Paan" data-price="45">🛍️ Buy Now</button>
+            <button class="add-to-cart btn-secondary w-full" data-name="Minty Delight Paan" data-price="45">➕ Add to Cart</button>
+          </div>
+        </div>
+        <!-- Rose Fusion Paan -->
+        <div class="product-card p-6 text-center fade-in">
+          <div class="product-image flex justify-center items-center w-full aspect-square mb-4 overflow-hidden">
+            <img src="images/ChatGPT Image Sep 6, 2025, 06_34_20 PM.png" alt="Rose Fusion Paan" class="rounded-xl w-full h-full object-cover object-center" loading="lazy">
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">🌹 Rose Fusion Paan</h3>
+          <p class="text-sm text-gray-600 mb-4">Aromatic rose petals blended with paan.</p>
+          <p class="product-price text-2xl font-bold mb-4">₹65</p>
+          <div class="space-y-2">
+            <button class="buy-now btn-primary w-full" data-name="Rose Fusion Paan" data-price="65">🛍️ Buy Now</button>
+            <button class="add-to-cart btn-secondary w-full" data-name="Rose Fusion Paan" data-price="65">➕ Add to Cart</button>
+          </div>
+        </div>
+        <!-- Nutty Supreme Paan -->
+        <div class="product-card p-6 text-center fade-in">
+          <div class="product-image flex justify-center items-center w-full aspect-square mb-4 overflow-hidden">
+            <img src="images/ChatGPT Image Sep 6, 2025, 06_37_00 PM.png" alt="Nutty Supreme Paan" class="rounded-xl w-full h-full object-cover object-center" loading="lazy">
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">🥜 Nutty Supreme Paan</h3>
+          <p class="text-sm text-gray-600 mb-4">Loaded with nuts and a hint of spice.</p>
+          <p class="product-price text-2xl font-bold mb-4">₹70</p>
+          <div class="space-y-2">
+            <button class="buy-now btn-primary w-full" data-name="Nutty Supreme Paan" data-price="70">🛍️ Buy Now</button>
+            <button class="add-to-cart btn-secondary w-full" data-name="Nutty Supreme Paan" data-price="70">➕ Add to Cart</button>
+          </div>
+        </div>
+        <!-- Tropical Bliss Paan -->
+        <div class="product-card p-6 text-center fade-in">
+          <div class="product-image flex justify-center items-center w-full aspect-square mb-4 overflow-hidden">
+            <img src="images/ChatGPT Image Sep 6, 2025, 06_42_14 PM.png" alt="Tropical Bliss Paan" class="rounded-xl w-full h-full object-cover object-center" loading="lazy">
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">🌴 Tropical Bliss Paan</h3>
+          <p class="text-sm text-gray-600 mb-4">Exotic fruits meet classic paan flavor.</p>
+          <p class="product-price text-2xl font-bold mb-4">₹75</p>
+          <div class="space-y-2">
+            <button class="buy-now btn-primary w-full" data-name="Tropical Bliss Paan" data-price="75">🛍️ Buy Now</button>
+            <button class="add-to-cart btn-secondary w-full" data-name="Tropical Bliss Paan" data-price="75">➕ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enhanced About Section -->
+  <section id="about" class="section-enhanced py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="section-title text-4xl md:text-5xl font-bold mb-16">🌿 About PaanFresh</h2>
+      
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="contact-info">
+          <p class="text-xl text-gray-700 mb-8 leading-relaxed">
+            We supply and provide fresh, tasty, and healthy paans in Jalgaon. Our mission is to promote healthy consumption of paans without any unhealthy ingredients in our products. We preserve our tradition and promote our culture through every paan we serve.
+          </p>
+          <p class="text-lg text-gray-600 mb-6">
+            🌱 We are committed to preserving our tradition and promoting our rich culture with every paan we deliver.
+          </p>
+        </div>
+        
+        <div class="benefits-list">
+          <h3 class="text-2xl font-bold text-gray-800 mb-6">✨ Benefits of Eating Paan</h3>
+          <div class="space-y-3">
+            <div class="benefit-item">Helps in digestion</div>
+            <div class="benefit-item">Controls inflammation</div>
+            <div class="benefit-item">Freshens breath</div>
+            <div class="benefit-item">Improves oral hygiene</div>
+            <div class="benefit-item">Acts as a natural mouth freshener</div>
+            <div class="benefit-item">May boost metabolism</div>
+            <div class="benefit-item">Supports traditional wellness practices</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enhanced Contact Section -->
+  <section id="contact" class="section-enhanced py-20 px-4">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="section-title text-4xl md:text-5xl font-bold mb-16">📞 Get in Touch</h2>
+      <p class="text-xl text-gray-700 mb-12">We'd love to hear from you! Reach out for orders, questions, or feedback.</p>
+
+      <div class="grid md:grid-cols-2 gap-12 mb-12">
+        <div class="contact-info space-y-6">
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt contact-icon"></i>
+            <div>
+              <span class="font-semibold text-gray-800">Address:</span>
+              <p class="text-gray-600">Jalgaon, 425002</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope contact-icon"></i>
+            <div>
+              <span class="font-semibold text-gray-800">Email:</span>
+              <p class="text-gray-600">katoleeknath7@gmail.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone contact-icon"></i>
+            <div>
+              <span class="font-semibold text-gray-800">Phone/WhatsApp:</span>
+              <p class="text-gray-600">9322606058</p>
+            </div>
+          </div>
+          <div class="flex gap-4 mt-6">
+            <a href="https://wa.me/919322606058" class="btn-primary flex items-center gap-2">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="mailto:katoleeknath7@gmail.com" class="btn-secondary flex items-center gap-2">
+              <i class="fas fa-envelope"></i> Email
+            </a>
+          </div>
+        </div>
+        
+        <div class="contact-card">
+          <form>
+            <div class="mb-6 text-left">
+              <label class="block text-gray-700 font-semibold mb-2" for="name">Name</label>
+              <input class="form-input w-full" type="text" id="name" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="mb-6 text-left">
+              <label class="block text-gray-700 font-semibold mb-2" for="email">Email</label>
+              <input class="form-input w-full" type="email" id="email" name="email" placeholder="Your Email" required>
+            </div>
+            <div class="mb-6 text-left">
+              <label class="block text-gray-700 font-semibold mb-2" for="message">Message</label>
+              <textarea class="form-input w-full" id="message" name="message" rows="4" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full">📨 Send Message</button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Enhanced Social Media Icons -->
+      <div class="social-icons">
+        <a href="https://wa.me/919322606058" class="social-icon social-whatsapp">
+          <i class="fab fa-whatsapp text-xl"></i>
+        </a>
+        <a href="#" class="social-icon social-instagram">
+          <i class="fab fa-instagram text-xl"></i>
+        </a>
+        <a href="#" class="social-icon social-facebook">
+          <i class="fab fa-facebook-f text-xl"></i>
+        </a>
+        <a href="mailto:katoleeknath7@gmail.com" class="social-icon social-email">
+          <i class="fas fa-envelope text-xl"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enhanced Footer -->
+  <footer class="footer-enhanced text-white py-12 px-4 relative">
+    <div class="max-w-6xl mx-auto text-center relative z-10">
+      <div class="mb-6">
+        <h3 class="text-2xl font-bold mb-2">PaanFresh</h3>
+        <p class="text-lg opacity-90">Premium Handcrafted Paans in Jalgaon</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 mb-8">
+        <div>
+          <h4 class="font-semibold mb-3">📍 Address</h4>
+          <p class="opacity-80">Jalgaon, 425002</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3">📞 Contact</h4>
+          <p class="opacity-80">9322606058</p>
+          <p class="opacity-80">katoleeknath7@gmail.com</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3">🕰️ Hours</h4>
+          <p class="opacity-80">Daily: 10 AM - 10 PM</p>
+        </div>
+      </div>
+      <div class="border-t border-white/20 pt-6">
+        <p class="text-sm opacity-75">© 2025 PaanFresh. All rights reserved. | Made with ❤️ for paan lovers</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <a href="#home" class="scroll-to-top" id="scrollToTop">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script>
+    // Popup logic for Add/Remove Cart
+    function showCartPopup(message, type = "add") {
+      const popup = document.getElementById('cart-popup');
+      const popupText = document.getElementById('cart-popup-text');
+      const popupIcon = document.getElementById('cart-popup-icon');
+      popupText.textContent = message;
+      if (type === "add") {
+        popupIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />';
+        popupIcon.classList.remove("text-red-500");
+        popupIcon.classList.add("text-yellow-500");
+      } else {
+        popupIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />';
+        popupIcon.classList.remove("text-yellow-500");
+        popupIcon.classList.add("text-red-500");
+      }
+      popup.classList.remove('opacity-0', 'pointer-events-none');
+      popup.classList.add('opacity-100');
+      setTimeout(() => {
+        popup.classList.add('opacity-0', 'pointer-events-none');
+        popup.classList.remove('opacity-100');
+      }, 1800);
+    }
+
+    // Mobile menu hamburger/cross animation and menu open/close
+    document.addEventListener('DOMContentLoaded', function() {
+      // Hamburger animation
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var bar1 = document.getElementById('bar1');
+      var bar2 = document.getElementById('bar2');
+      var bar3 = document.getElementById('bar3');
+      var menuOpen = false;
+      menuBtn.addEventListener('click', function() {
+        menuOpen = !menuOpen;
+        if (menuOpen) {
+          // Animate to cross
+          bar1.style.transform = 'rotate(45deg) translateY(6px)';
+          bar2.style.opacity = '0';
+          bar3.style.transform = 'rotate(-45deg) translateY(-6px)';
+          // Show menu with animation
+          mobileMenu.classList.remove('hidden');
+          mobileMenu.classList.add('animate__animated', 'animate__fadeInDown');
+        } else {
+          // Animate to hamburger
+          bar1.style.transform = '';
+          bar2.style.opacity = '1';
+          bar3.style.transform = '';
+          // Hide menu with animation
+          mobileMenu.classList.add('animate__animated', 'animate__fadeOutUp');
+          setTimeout(function() {
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('animate__animated', 'animate__fadeOutUp', 'animate__fadeInDown');
+          }, 400);
+        }
+      });
+    });
+  </script>
+  <!-- Enhanced JavaScript -->
+  <script>
+    // Enhanced scroll effects and animations
+    document.addEventListener('DOMContentLoaded', function() {
+      // Intersection Observer for animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+
+      // Observe all fade-in elements
+      document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Scroll to top button
+      const scrollToTopBtn = document.getElementById('scrollToTop');
+      window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+          scrollToTopBtn.classList.add('visible');
+        } else {
+          scrollToTopBtn.classList.remove('visible');
+        }
+      });
+
+      // Smooth scroll for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Keep navbar always visible
+      const navbar = document.querySelector('.navbar-enhanced');
+      navbar.style.transform = 'translateY(0)';
+
+      // Add loading animation to buttons
+      document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
+        btn.addEventListener('click', function() {
+          if (!this.classList.contains('loading')) {
+            const originalText = this.innerHTML;
+            this.classList.add('loading');
+            this.innerHTML = '<span class="loading"></span> Processing...';
+            setTimeout(() => {
+              this.classList.remove('loading');
+              this.innerHTML = originalText;
+            }, 1500);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
