@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Cart - PaanFresh</title>
+  <meta name="description" content="Review your selected paans and proceed to checkout. Fresh, handcrafted paans delivered to your doorstep.">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-gray-50">
+
+  <!-- Enhanced Navbar -->
+  <nav class="navbar-enhanced sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+      <div class="text-white font-bold text-2xl logo-container">PaanFresh</div>
+      <ul class="hidden md:flex space-x-2 text-white font-semibold items-center">
+        <li><a href="index.html#home" class="nav-link">Home</a></li>
+        <li><a href="index.html#products" class="nav-link">Products</a></li>
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        <li>
+          <a href="cart.html" class="nav-link relative flex items-center">
+            <i class="fas fa-shopping-cart text-lg"></i>
+            <span id="nav-cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full min-w-[20px] text-center">0</span>
+          </a>
+        </li>
+      </ul>
+      <button id="menu-btn" class="md:hidden text-white focus:outline-none relative w-8 h-8">
+        <span class="block absolute left-0 top-2 w-8 h-1 bg-white rounded-full" id="bar1"></span>
+        <span class="block absolute left-0 top-4 w-8 h-1 bg-white rounded-full" id="bar2"></span>
+        <span class="block absolute left-0 top-6 w-8 h-1 bg-white rounded-full" id="bar3"></span>
+      </button>
+    </div>
+    <ul id="mobile-menu" class="md:hidden px-4 pb-4 space-y-3 text-white font-semibold hidden bg-gradient-to-b from-transparent to-black/20 rounded-b-lg">
+      <li><a href="index.html#home" class="block py-2 px-4 rounded-lg hover:bg-white/10 transition-all">🏠 Home</a></li>
+      <li><a href="index.html#products" class="block py-2 px-4 rounded-lg hover:bg-white/10 transition-all">🥬 Products</a></li>
+      <li><a href="index.html#about" class="block py-2 px-4 rounded-lg hover:bg-white/10 transition-all">ℹ️ About</a></li>
+      <li><a href="index.html#contact" class="block py-2 px-4 rounded-lg hover:bg-white/10 transition-all">📞 Contact</a></li>
+      <li><a href="cart.html" class="block py-2 px-4 rounded-lg hover:bg-white/10 transition-all"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+    </ul>
+
+  <!-- Enhanced Cart Section -->
+  <section class="section-enhanced py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+      <h1 class="section-title text-4xl md:text-5xl font-bold mb-16 text-center">🛍️ Your Cart</h1>
+
+      <!-- Items -->
+      <div id="cart-items" class="space-y-6"></div>
+
+      <!-- Empty Message -->
+      <div id="empty-cart" class="text-center hidden">
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-12 shadow-xl">
+          <i class="fas fa-shopping-cart text-6xl text-gray-300 mb-6"></i>
+          <h3 class="text-2xl font-bold text-gray-700 mb-4">Your cart is empty</h3>
+          <p class="text-gray-600 mb-6">Looks like you haven't added any delicious paans yet!</p>
+          <a href="index.html#products" class="btn-primary inline-block">🥬 Browse Products</a>
+        </div>
+      </div>
+
+      <!-- Total + Checkout -->
+      <div id="cart-summary" class="mt-12 hidden">
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold text-gray-800">Total: ₹<span id="cart-total">0</span></h2>
+            <div class="text-sm text-gray-600">
+              <i class="fas fa-truck text-green-600"></i> Free delivery in Jalgaon
+            </div>
+          </div>
+          
+          <!-- Quick Checkout Form -->
+          <div class="space-y-4 mb-6">
+            <input type="text" id="cart-name" placeholder="Your Name" class="form-input w-full" required>
+            <input type="tel" id="cart-phone" placeholder="Phone Number" class="form-input w-full" required>
+            <textarea id="cart-address" placeholder="Delivery Address" class="form-input w-full" rows="2" required></textarea>
+            <select id="cart-payment" class="form-input w-full" required>
+              <option value="">Select Payment Method</option>
+              <option value="COD">💵 Cash on Delivery</option>
+              <option value="UPI">📱 UPI Payment</option>
+            </select>
+          </div>
+          
+          <button onclick="placeCartOrder()" class="btn-primary w-full text-lg py-4">
+            ✅ Place Order via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enhanced Footer -->
+  <footer class="footer-enhanced text-white py-12 px-4 mt-20 relative">
+    <div class="max-w-6xl mx-auto text-center relative z-10">
+      <div class="mb-6">
+        <h3 class="text-2xl font-bold mb-2">PaanFresh</h3>
+        <p class="text-lg opacity-90">Premium Handcrafted Paans in Jalgaon</p>
+      </div>
+      <div class="border-t border-white/20 pt-6">
+        <p class="text-sm opacity-75">© 2025 PaanFresh. All rights reserved. | Made with ❤️ for paan lovers</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Script -->
+  <script src="cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Update cart count in navbar
+      function updateCartCount() {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const cartCountEl = document.getElementById("nav-cart-count");
+        if (cartCountEl) {
+          cartCountEl.textContent = cart.length;
+        }
+      }
+      updateCartCount();
+      
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          mobileMenu.classList.toggle('hidden');
+        });
+        // Optional: Hide menu when clicking outside
+        document.addEventListener('click', function(e) {
+          if (!mobileMenu.classList.contains('hidden') && !menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+            mobileMenu.classList.add('hidden');
+          }
+        });
+      }
+      
+      // Place order function
+      window.placeCartOrder = function() {
+        const name = document.getElementById('cart-name').value;
+        const phone = document.getElementById('cart-phone').value;
+        const address = document.getElementById('cart-address').value;
+        const payment = document.getElementById('cart-payment').value;
+        
+        if (!name || !phone || !address || !payment) {
+          alert('Please fill all fields');
+          return;
+        }
+        
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        if (cart.length === 0) {
+          alert('Your cart is empty');
+          return;
+        }
+        
+        let total = 0;
+        let productList = '';
+        cart.forEach(item => {
+          const itemTotal = item.price * item.quantity;
+          total += itemTotal;
+          productList += `• ${item.name} (x${item.quantity}) - ₹${itemTotal}\n`;
+        });
+        
+        const orderMessage = `🛍️ *New Order - PaanFresh*\n\n👤 Name: ${name}\n📱 Phone: ${phone}\n📍 Address: ${address}\n\n📦 Order Items:\n${productList}\n💰 Total: ₹${total}\n💳 Payment: ${payment}\n\n✅ Thank you for ordering with PaanFresh!`;
+        
+        // Send to customer
+        window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(orderMessage)}`, '_blank');
+        // Send to owner
+        window.open(`https://wa.me/919322606058?text=${encodeURIComponent(orderMessage)}`, '_blank');
+        
+        // Clear cart
+        localStorage.removeItem('cart');
+        alert('Order placed successfully! We will contact you shortly.');
+        location.reload();
+      };
+    });
+  </script>
+</body>
+</html>
